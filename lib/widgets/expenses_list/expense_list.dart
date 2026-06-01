@@ -19,7 +19,10 @@ class ExpenseList extends StatelessWidget {
       itemBuilder: (ctx, index) => Dismissible(
         key: ValueKey(expenses[index]),
         background: Container(
-          color: Theme.of(context).colorScheme.error,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color: Colors.red,
+          ),
           margin: EdgeInsets.symmetric(vertical: 6),
         ),
         onDismissed: ((direction) {

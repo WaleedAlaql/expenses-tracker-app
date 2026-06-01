@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:expenses_tracker_app/model/expense.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class NewExpense extends StatefulWidget {
@@ -31,13 +34,8 @@ class _NewExpenseState extends State<NewExpense> {
     });
   }
 
-  void _submitExpenseDate() {
-    final amountEntered = double.tryParse(_amountController.text);
-    final amountIsInvalid = amountEntered == null || amountEntered <= 0;
-    // ignore: unnecessary_null_comparison
-    if (_titleController.text.trim().isEmpty == null ||
-        _selectedDate == null ||
-        amountIsInvalid) {
+  void _showDialog() {
+    if (Platform.isAndroid) {
       showDialog(
         context: context,
         builder: (ctx) => AlertDialog(
@@ -53,6 +51,33 @@ class _NewExpenseState extends State<NewExpense> {
           ],
         ),
       );
+    } else {
+      showCupertinoDialog(
+        context: context,
+        builder: (ctx) => CupertinoAlertDialog(
+          title: Text('Invalid Input'),
+          content: Text(
+            'Please make sure a valid title, amount, date and category was entered.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text('Okay'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
+  void _submitExpenseDate() {
+    final amountEntered = double.tryParse(_amountController.text);
+    final amountIsInvalid = amountEntered == null || amountEntered <= 0;
+    // ignore: unnecessary_null_comparison
+    if (_titleController.text.trim().isEmpty == null ||
+        _selectedDate == null ||
+        amountIsInvalid) {
+      _showDialog();
       return;
     }
     widget.onAddExpense(
